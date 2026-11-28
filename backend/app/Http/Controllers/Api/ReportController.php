@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Reports\StoreReportRequest;
 use App\Http\Resources\ReportResource;
 use App\Models\Report;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -20,6 +21,16 @@ class ReportController extends Controller
         $reports = Report::with(['instrument', 'creator'])->latest()->paginate(15);
 
         return ReportResource::collection($reports);
+    }
+
+    /**
+     * Abre um novo relatório. Autorização e validação já rodaram no StoreReportRequest.
+     */
+    public function store(StoreReportRequest $request): ReportResource
+    {
+        $report = $request->user()->createdReports()->create($request->validated());
+
+        return ReportResource::make($report->load(['instrument', 'creator']));
     }
 
     /**

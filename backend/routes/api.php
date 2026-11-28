@@ -13,5 +13,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me'])->name('auth.me');
     Route::post('/logout', [AuthController::class, 'logout'])->name('auth.logout');
 
-    Route::apiResource('reports', ReportController::class)->only(['index', 'show']);
+    Route::apiResource('reports', ReportController::class)->only(['index', 'store', 'show']);
 });

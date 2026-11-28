@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\Role;
 use App\Models\Report;
 use App\Models\User;
 
@@ -21,5 +22,13 @@ class ReportPolicy
     public function view(User $user, Report $report): bool
     {
         return true;
+    }
+
+    /**
+     * Só o administrador da comissão abre um novo relatório.
+     */
+    public function create(User $user): bool
+    {
+        return $user->role === Role::Admin;
     }
 }
