@@ -12,9 +12,20 @@ test('usuário consegue se registrar e recebe um token', function () {
 
     $response->assertCreated()
         ->assertJsonPath('user.email', 'maria@ifsc.edu.br')
-        ->assertJsonStructure(['user' => ['id', 'name', 'email'], 'token']);
+        ->assertJsonPath('user.role', 'collaborator')
+        ->assertJsonStructure(['user' => ['id', 'name', 'email', 'role'], 'token']);
 
-    $this->assertDatabaseHas('users', ['email' => 'maria@ifsc.edu.br']);
+    $this->assertDatabaseHas('users', ['email' => 'maria@ifsc.edu.br', 'role' => 'collaborator']);
+});
+
+test('registro ignora tentativa de se cadastrar como admin', function () {
+    $this->postJson(route('auth.register'), [
+        'name' => 'Espertinho',
+        'email' => 'espertinho@ifsc.edu.br',
+        'password' => 'senha-segura-123',
+        'password_confirmation' => 'senha-segura-123',
+        'role' => 'admin',
+    ])->assertCreated()->assertJsonPath('user.role', 'collaborator');
 });
 
 test('registro com e-mail já cadastrado é rejeitado', function () {
