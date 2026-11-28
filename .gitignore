@@ -36,3 +36,10 @@ Homestead.yaml
 # Frontend (Next.js)
 /frontend/.next
 /frontend/out
+
+# Arquivos locais de estudo e planejamento (não fazem parte da aplicação)
+/roteiro.txt
+/*.xlsx
+
+# Configuração gerada pelo Laravel Boost para assistentes de IA
+/backend/.claude/
